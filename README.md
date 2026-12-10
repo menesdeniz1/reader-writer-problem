@@ -23,4 +23,6 @@ The workers loop indefinitely. Stop the demonstration with Ctrl+C; the executor 
 
 This is an educational demonstration, not a replacement for Java's production concurrency utilities. Fairness, starvation freedom and interruption-safe cleanup are not guaranteed. Lock release is not consistently protected by `finally` blocks, so interruption is a known area for improvement.
 
-The current documentation review inspected the source; it did not perform a fresh JDK compilation or concurrency stress test.
+The lock gives readers preference: while readers keep arriving, a writer can wait indefinitely.
+
+`Test.java` compiles and runs with OpenJDK 21 (checked in December 2026). No concurrency stress test exists.
